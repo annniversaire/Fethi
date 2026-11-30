@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anniversaire Fethi 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #efe6d5;
+  color: #27231e;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+
+/* =========================
+   ÉCRAN CODE 401
+========================= */
+
+#codeGate {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #efe6d5;
+}
+
+.code-gate-card {
+  width: min(92vw, 440px);
+  background: #fffaf1;
+  border-radius: 24px;
+  padding: 38px 28px;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(60,45,25,.18);
+}
+
+.code-gate-card h2 {
+  margin: 0 0 12px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 30px;
+}
+
+.code-gate-card p {
+  margin: 0 0 22px;
+  color: #786f63;
+  line-height: 1.5;
+}
+
+#codeInputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto;
+}
+
+.code-digit {
+  width: 64px;
+  height: 68px;
+  border: 2px solid #d8c8ae;
+  border-radius: 14px;
+  outline: none;
+  background: #fff;
+  color: #27231e;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.code-digit:focus {
+  border-color: #8b3a3a;
+  box-shadow: 0 0 0 4px rgba(139,58,58,.12);
+}
+
+.code-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#validateCode {
+  flex: 1;
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: #27231e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#retryCode {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #27231e;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#retryCode:hover,
+#validateCode:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+#codeResult {
+  min-height: 24px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+#codeResult.good {
+  color: #2d7047;
+}
+
+#codeResult.bad {
+  color: #8b3a3a;
+}
+
+#codeGate.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+@media (max-width: 600px) {
+  .code-gate-card {
+    padding: 32px 20px;
+  }
+
+  .code-gate-card h2 {
+    font-size: 26px;
+  }
+
+  #accessCode {
+    font-size: 25px;
+  }
+}
+
+
+/* =========================
+   ÉCRAN ENVELOPPE
+========================= */
+
+#envelopeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efe6d5;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+#envelopeScreen.opening {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.envelope-wrapper {
+  width: min(90vw, 440px);
+  text-align: center;
+}
+
+.envelope-title {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 210px;
+  margin: auto;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 18px 25px rgba(60,45,25,.16));
+  animation: envelopeVibrate 1.9s infinite;
+}
+
+/* Corps de l'enveloppe */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #f8eee0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+/* Lettre */
+.letter {
+  position: absolute;
+  z-index: 2;
+  width: 250px;
+  height: 175px;
+  left: 35px;
+  top: 25px;
+  background: #fffaf1;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(60,45,25,.10);
+  transform: translateY(0) scale(.98);
+  transition:
+    transform 1.15s .18s cubic-bezier(.16,.84,.25,1),
+    box-shadow 1.15s ease;
+}
+
+.letter::before {
+  content: "🎉";
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%,-50%);
+  font-family: Georgia, serif;
+  font-size: 40px;
+  color: #786f63;
+}
+
+/* Rabat supérieur */
+.flap {
+  position: absolute;
+  z-index: 8;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 115px solid #eadbc8;
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 1s cubic-bezier(.18,.82,.22,1);
+}
+
+/* Partie basse */
+.envelope-front {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 115px solid #f1e3d1;
+}
+
+/* Rabat gauche */
+.side-left {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-top: 105px solid transparent;
+  border-left: 160px solid #eadbc8;
+  border-bottom: 105px solid transparent;
+}
+
+/* Rabat droit */
+.side-right {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-top: 105px solid transparent;
+  border-right: 160px solid #eadbc8;
+  border-bottom: 105px solid transparent;
+}
+
+/* Sceau */
+.seal {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #D8C8AE;
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 5px 12px rgba(0,0,0,.15);
+  transition:
+    opacity .45s ease,
+    transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Ouverture en plusieurs temps */
+.envelope.open {
+  animation: none;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+  transform:
+    translate(-50%,-50%)
+    scale(1.45)
+    rotate(18deg);
+}
+
+.envelope.open .flap {
+  transform:
+    rotateX(180deg)
+    translateY(-6px);
+}
+
+.envelope.open .letter {
+  transform:
+    translateY(-145px)
+    scale(1);
+  box-shadow:
+    0 18px 30px rgba(60,45,25,.18);
+}
+
+/* Vibration des boutons */
+#yes.vibrate,
+#no.vibrate {
+  position: relative;
+  animation: buttonVibrate .55s linear infinite !important;
+  will-change: left, top;
+}
+
+@keyframes buttonVibrate {
+  0%,100% { left:0; top:0; }
+  10% { left:-4px; }
+  20% { left:4px; }
+  30% { left:-4px; }
+  40% { left:4px; }
+  50% { left:-3px; top:1px; }
+  60% { left:3px; top:-1px; }
+  70% { left:-3px; }
+  80% { left:2px; }
+  90% { left:-1px; }
+}
+
+.click-hint {
+  margin-top: 35px;
+  color: #786f63;
+  font-size: 14px;
+  animation: hintPulse 2s infinite;
+}
+
+@keyframes envelopeVibrate {
+  0%,75%,100% {
+    transform: rotate(0deg) translateX(0);
+  }
+  77% {
+    transform: rotate(-1.5deg) translateX(-2px);
+  }
+  79% {
+    transform: rotate(1.5deg) translateX(2px);
+  }
+  81% {
+    transform: rotate(-1deg) translateX(-1px);
+  }
+  83% {
+    transform: rotate(0deg) translateX(0);
+  }
+}
+
+@keyframes hintPulse {
+  0%,100% { opacity:.55; }
+  50% { opacity:1; }
+}
+
+/* =========================
+   PAGE FINALE
+========================= */
+
+#invitationPage {
+  min-height: 100vh;
+
+  opacity: 0;
+
+  transform:
+    translateY(25px);
+
+  transition:
+    opacity .8s ease .35s,
+    transform .8s ease .35s;
+}
+
+#invitationPage.visible {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+.page {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+}
+
+.card {
+  width: 100%;
+  max-width: 600px;
+
+  background: #fffaf1;
+
+  border-radius: 28px;
+
+  padding: 55px 40px;
+
+  text-align: center;
+
+  box-shadow:
+    0 20px 60px rgba(60,45,25,.12);
+}
+
+.heart {
+  font-size: 55px;
+
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+
+  font-size: 45px;
+
+  font-style: italic;
+
+  margin:
+    0 0 18px;
+}
+
+.message {
+  font-size: 18px;
+
+  line-height: 1.7;
+
+  color: #514a41;
+
+  margin:
+    0 auto 25px;
+
+  max-width: 480px;
+}
+
+.date {
+  font-weight: bold;
+
+  font-size: 16px;
+
+  margin-bottom: 35px;
+}
+
+
+/* =========================
+   BOUTONS
+========================= */
+
+.buttons {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  min-height: 55px;
+}
+
+button {
+
+  border: none;
+
+  border-radius: 14px;
+
+  padding:
+    15px 28px;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+
+/*
+   Oui
+*/
+
+#no {
+
+  background: #A8D5BA;
+
+  color: #27231e;
+
+  transition:
+    transform .25s ease;
+}
+
+
+/*
+   Non
+*/
+
+#yes {
+
+  background: #8B3A3A;
+
+  color: white;
+}
+
+
+/* Message après les tentatives */
+
+.too-late {
+
+  margin-top: 25px;
+
+  font-family: Georgia, serif;
+
+  font-size: 26px;
+
+  font-style: italic;
+
+  animation:
+    appear .3s ease;
+}
+
+.too-late span {
+
+  display: block;
+
+  margin-top: 8px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 14px;
+
+  font-style: normal;
+
+  color: #786f63;
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+.popup-overlay {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    rgba(39,35,30,.48);
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 3000;
+}
+
+.popup {
+
+  width: min(90%, 420px);
+
+  background: #fffaf1;
+
+  border-radius: 24px;
+
+  padding: 38px 30px;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.25);
+
+  animation:
+    popupIn .25s ease;
+}
+
+.popup-icon {
+
+  font-size: 43px;
+
+  margin-bottom: 12px;
+}
+
+.popup h2 {
+
+  font-family: Georgia, serif;
+
+  font-style: italic;
+
+  font-size: 30px;
+
+  margin:
+    0 0 10px;
+}
+
+.popup p {
+
+  color: #786f63;
+
+  line-height: 1.5;
+
+  margin:
+    0 0 25px;
+}
+
+.popup button {
+
+  background: #27231e;
+
+  color: white;
+}
+
+
+/* =========================
+   ANIMATIONS POPUP
+========================= */
+
+@keyframes popupIn {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      scale(.9);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      scale(1);
+  }
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(8px);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .envelope {
+
+    width: 280px;
+
+    height: 185px;
+  }
+
+  .flap {
+
+    border-left-width: 140px;
+
+    border-right-width: 140px;
+
+    border-top-width: 100px;
+  }
+
+  .envelope-front {
+
+    border-left-width: 140px;
+
+    border-right-width: 140px;
+
+    border-bottom-width: 100px;
+  }
+
+  .side-left {
+
+    border-left-width: 140px;
+
+    border-top-width: 92px;
+
+    border-bottom-width: 92px;
+  }
+
+  .side-right {
+
+    border-right-width: 140px;
+
+    border-top-width: 92px;
+
+    border-bottom-width: 92px;
+  }
+
+  .letter {
+
+    width: 220px;
+
+    height: 155px;
+
+    left: 30px;
+  }
+
+  .card {
+
+    padding:
+      45px 25px;
+  }
+
+  h1 {
+
+    font-size: 38px;
+  }
+
+  .message {
+
+    font-size: 16px;
+  }
+
+  .birthday-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+
+.birthday-image {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 25px auto 0;
+  border-radius: 20px;
+  object-fit: contain;
+}
+
+
+/* =========================
+   BOUTONS FINAUX
+========================= */
+.final-controls {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  margin-top:28px;
+}
+
+.replay-area {
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  color:#786f63;
+  font-size:14px;
+  text-decoration:none;
+  cursor:pointer;
+  animation:hintPulse 2s infinite;
+}
+
+.replay-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#27231e;
+  color:#fff;
+  font-size:25px;
+  line-height:1;
+  box-shadow:0 6px 16px rgba(39,35,30,.18);
+}
+
+.replay-area:hover .replay-button {
+  transform:scale(1.08);
+}
+
+.replay-area:hover {
+  color:#27231e;
+}
+
+/* BOUTON PAYPAL DONATE */
+.donate-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:10px 20px;
+  border:0;
+  border-radius:10px;
+  background:#ffc439;
+  color:#003087;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 14px rgba(0,0,0,.12);
+}
+
+.donate-link:hover {
+  transform:translateY(-1px);
+  box-shadow:0 7px 18px rgba(0,0,0,.16);
+}
+
+.paypal-mark {
+  color:#003087;
+  font-weight:bold;
+}
+.message {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #514a41;
+  margin: 0 auto 25px;
+  max-width: 500px;
+}
+
+.intro-message {
+  margin: 0 0 22px;
+  font-size: 18px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border-radius: 16px;
+  background: #f8f1e6;
+}
+
+.choice-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.choice b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.choice p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.choice span {
+  font-size: 14px;
+  color: #786f63;
+}
+
+.yes-choice {
+  border-left: 4px solid #A8D5BA;
+}
+
+.no-choice {
+  border-left: 4px solid #8B3A3A;
+}
+
+/* États des choix après sélection */
+.choice {
+  transition: opacity .35s ease, filter .35s ease, transform .35s ease,
+              background .35s ease, box-shadow .35s ease;
+}
+
+.choice.is-disabled {
+  opacity: .38;
+  filter: grayscale(1);
+}
+
+.choice.is-highlighted {
+  opacity: 1;
+  filter: none;
+  background: #fff3a8;
+  box-shadow: 0 0 0 3px rgba(255,196,57,.35), 0 8px 22px rgba(60,45,25,.12);
+  transform: scale(1.02);
+}
+
+.choice.is-hidden {
+  display: none;
+}
+
+
+/* Hover du dernier bouton de la popup */
+#donateOnlyPopup button:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: #000;
+  color: #fff;
+  filter: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+
+#donateOnlyPopup button {
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+
+
+/* Contraste inverse sur tous les boutons, sauf le bouton Oui qui fuit */
+button:not(#no) {
+  transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+button:not(#no):hover {
+  background: #fff !important;
+  color: #27231e !important;
+  border: 2px solid #27231e !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+/* Le bouton PayPal conserve le contraste inverse même avec son style jaune */
+.donate-link:hover {
+  background: #fff !important;
+  color: #27231e !important;
+  border: 2px solid #27231e !important;
+}
+
+.donate-link:hover .paypal-mark {
+  color: #27231e !important;
+}
+
+/* Bouton Fermer du popup final */
+#donateOnlyPopup button:hover {
+  background: #fff !important;
+  color: #27231e !important;
+  border: 2px solid #27231e !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+</style>
+
+</head>
+
+
+<body>
+<canvas id="snakeConfettiCanvas" aria-hidden="true"
+style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+
+
+<audio id="birthdayMusic" preload="auto">
+  <source src="musique.mp3" type="audio/mpeg">
+</audio>
+
+
+<audio id="ringMusic" preload="auto" loop>
+  <source src="Ring.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =========================
+     ÉCRAN CODE 401
+========================= -->
+
+<div id="codeGate">
+  <div class="code-gate-card">
+    <h2>Accès sécurisé</h2>
+    <p>Entre le code à trois chiffres pour continuer.</p>
+
+    <form id="codeForm">
+      <div id="codeInputs" aria-label="Code à trois chiffres">
+        <input class="code-digit" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Premier chiffre">
+        <input class="code-digit" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Deuxième chiffre">
+        <input class="code-digit" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Troisième chiffre">
+      </div>
+
+      <div class="code-actions">
+        <button type="submit" id="validateCode">
+          Valider
+        </button>
+
+        <button
+          type="button"
+          id="retryCode"
+          aria-label="Recommencer"
+          title="Recommencer"
+        >↻</button>
+      </div>
+    </form>
+
+    <div id="codeResult" aria-live="polite"></div>
+  </div>
+</div>
+
+
+
+<!-- =========================
+     ÉCRAN ENVELOPPE
+========================= -->
+
+<div id="envelopeScreen">
+
+  <div class="envelope-wrapper">
+
+    <div class="envelope-title">
+
+      Cheikh Fethi ❤️! Tu as reçu un message
+      de la plus haute importance de cheb Abdelhak
+
+    </div>
+
+
+    <div id="envelope" class="envelope">
+
+      <div class="envelope-back"></div>
+
+      <div class="letter"></div>
+
+      <div class="flap"></div>
+
+      <div class="envelope-front"></div>
+
+      <div class="side-left"></div>
+
+      <div class="side-right"></div>
+
+      <div class="seal">
+        🤔
+      </div>
+
+    </div>
+
+
+    <div class="click-hint">
+
+    <B> !!! حل البرية حمبوك !!!
+	و آسمع مليح هاد الهدية</B>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================
+     INVITATION
+========================= -->
+
+<div id="invitationPage">
+
+  <div class="page">
+
+    <div class="card">
+
+
+      <div class="heart">
+      </div>
+
+
+      <div class="date">
+
+        Nous sommes le [02/12/2026]
+        jour de ton anniversaire 🎂 Je te propose un jeu frère
+      </div>
+
+
+<div class="message">
+
+  <p class="intro-message">
+    Tu dois <u>obligatoirement</u> cliquer sur un
+    <b>Oui</b> ou un <b>Non</b>
+  </p>
+
+  <div class="choice yes-choice">
+    <span class="choice-icon">🎁</span>
+    <div>
+      <b>Bouton Oui = </b>
+      <p>
+        Je t’offre un cadeau :
+        <strong>(Un Slipo de peau)</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="choice no-choice">
+    <span class="choice-icon">😈</span>
+    <div>
+      <b>Bouton Non = </b>
+      <p>
+        C'est toi qui m’offres un cadeau !
+      </p>
+    </div>
+  </div>
+  
+</div>
+
+
+      <div id="tooLate"></div>
+
+      <br>
+
+
+      <div class="buttons">
+
+
+        <!--
+          ATTENTION :
+          Ce bouton vert est "Oui"
+          mais son id est "no"
+        -->
+
+        <button id="no">
+          Oui 🎁
+        </button>
+
+
+        <!--
+          Ce bouton rouge est "Non"
+          mais son id est "yes"
+        -->
+
+        <button id="yes">
+          Non 😈
+        </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================
+     POPUP
+========================= -->
+
+<div id="responsePopup" class="popup-overlay">
+
+  <div class="popup">
+
+    <div class="popup-icon">
+
+      Joyeux anniversaire 🎂🎉😊
+
+    </div>
+
+
+    <p>
+ ما تخافش ، نشريلك   
+ 🎁
+    </p>
+
+
+    <button id="closePopup">
+
+      Fermer (un dernier clic Fethi)
+
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+
+
+/* =========================
+   RÉFÉRENCES
+========================= */
+
+const envelope =
+  document.getElementById("envelope");
+
+const envelopeScreen =
+  document.getElementById("envelopeScreen");
+
+const invitationPage =
+  document.getElementById("invitationPage");
+
+const birthdayMusic =
+  document.getElementById("birthdayMusic");
+
+
+
+const ringMusic =
+  document.getElementById("ringMusic");
+
+const codeGate =
+  document.getElementById("codeGate");
+
+const codeForm =
+  document.getElementById("codeForm");
+
+const codeDigits =
+  Array.from(document.querySelectorAll(".code-digit"));
+
+const validateCode =
+  document.getElementById("validateCode");
+
+const retryCode =
+  document.getElementById("retryCode");
+
+const codeResult =
+  document.getElementById("codeResult");
+
+const correctCodeHash =
+  "482d9673cfee5de391f97fde4d1c84f9f8d6f2cf0784fcffb958b4032de7236c";
+
+/* =========================
+   ACCÈS PAR CODE 401
+========================= */
+
+async function sha256HexCode(value) {
+  const data = new TextEncoder().encode(value);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+
+  return Array.from(new Uint8Array(hashBuffer))
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+codeDigits.forEach((input, index) => {
+  input.addEventListener("input", function () {
+    const digits = this.value.replace(/\D/g, "");
+
+    // Si plusieurs chiffres sont injectés (collage/autofill),
+    // on les répartit automatiquement dans les 3 cases.
+    if (digits.length > 1) {
+      digits.slice(0, 3).split("").forEach((digit, i) => {
+        if (codeDigits[i]) codeDigits[i].value = digit;
+      });
+      codeDigits[Math.min(digits.length, 3) - 1].focus();
+      return;
+    }
+
+    this.value = digits.slice(0, 1);
+    if (this.value && index < codeDigits.length - 1) {
+      codeDigits[index + 1].focus();
+    }
+  });
+
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Backspace" && !this.value && index > 0) {
+      codeDigits[index - 1].focus();
+    }
+  });
+
+  input.addEventListener("paste", function (event) {
+    event.preventDefault();
+    const pasted = (event.clipboardData || window.clipboardData)
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 3);
+
+    pasted.split("").forEach((digit, i) => {
+      if (codeDigits[index + i]) codeDigits[index + i].value = digit;
+    });
+
+    const nextIndex = Math.min(index + pasted.length, codeDigits.length - 1);
+    codeDigits[nextIndex].focus();
+  });
+});
+
+codeForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const value = codeDigits.map(input => input.value).join("");
+
+  if (!/^\d{3}$/.test(value)) {
+    codeResult.textContent =
+      "Le code doit contenir exactement 3 chiffres.";
+    codeResult.className = "bad";
+    return;
+  }
+
+  validateCode.disabled = true;
+
+  const hash = await sha256HexCode(value);
+
+  if (hash === correctCodeHash) {
+
+    codeResult.textContent =
+      "ACCÈS AUTORISÉ ✓";
+
+    codeResult.className = "good";
+
+    /* La bonne réponse affiche l'enveloppe
+       et lance ring.mp3 en boucle. */
+    ringMusic.currentTime = 0;
+    ringMusic.play().catch(() => {});
+
+    setTimeout(() => {
+      codeGate.classList.add("unlocked");
+    }, 500);
+
+  } else {
+
+    codeResult.textContent =
+      "خطأ 😉 ❌  Demande à Mima le code";
+
+    codeResult.className = "bad";
+
+    retryCode.style.display = "inline-flex";
+    validateCode.disabled = false;
+
+    codeDigits.forEach(input => input.value = "");
+    codeDigits[0].focus();
+  }
+});
+
+retryCode.addEventListener("click", function () {
+
+  codeResult.textContent =
+    "Recommence tout depuis le début…";
+
+  codeResult.className = "bad";
+
+  retryCode.style.display = "none";
+  validateCode.disabled = true;
+  codeDigits.forEach(input => input.disabled = true);
+
+  setTimeout(() => {
+    window.location.href =
+      "https://annniversaire.github.io/QuizA/";
+  }, 1200);
+});
+
+
+/*
+   IMPORTANT :
+
+   Oui = id="no"
+   Non = id="yes"
+*/
+
+const noButton =
+  document.getElementById("no");
+
+const yesButton =
+  document.getElementById("yes");
+
+const tooLate =
+  document.getElementById("tooLate");
+
+
+/* =========================
+   OUVERTURE ENVELOPPE
+========================= */
+
+
+/* =========================
+   SNAKE FLOW — CONFETTIS SPECTACULAIRES
+========================= */
+function launchSnakeFlow() {
+  const canvas = document.getElementById("snakeConfettiCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const rect = envelope.getBoundingClientRect();
+  const ox = rect.left + rect.width / 2;
+  const oy = rect.top + rect.height / 2;
+
+  const colors = [
+    "#e85d75", "#f3b33d", "#69b578",
+    "#5b8def", "#b56ad9", "#f07c4f"
+  ];
+
+  const particles = [];
+
+  function burstParticle() {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 7 + Math.random() * 12;
+
+    particles.push({
+      x: ox + (Math.random() - .5) * 25,
+      y: oy + (Math.random() - .5) * 18,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 4,
+      size: 4 + Math.random() * 7,
+      life: 1,
+      decay: .006 + Math.random() * .006,
+      gravity: .10 + Math.random() * .08,
+      drag: .985,
+      rotation: Math.random() * Math.PI,
+      rotationSpeed: (Math.random() - .5) * .35,
+      wave: Math.random() * Math.PI * 2,
+      waveSpeed: .08 + Math.random() * .12,
+      waveAmp: 1 + Math.random() * 4,
+      shape: Math.random() < .18 ? "star" : (Math.random() < .5 ? "circle" : "rect"),
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+
+  // 5 flux de type "serpent" qui partent de l'enveloppe
+  const snakes = [
+    { angle: -2.70, speed: 8.5, count: 90 },
+    { angle: -2.15, speed: 9.5, count: 105 },
+    { angle: -1.57, speed: 10.5, count: 120 },
+    { angle: -1.00, speed: 9.5, count: 105 },
+    { angle: -0.45, speed: 8.5, count: 90 }
+  ];
+
+  snakes.forEach((snake, si) => {
+    for (let i = 0; i < snake.count; i++) {
+      const a = snake.angle + (Math.random() - .5) * .22;
+      const speed = snake.speed * (.55 + Math.random() * .75);
+      const delay = i * 1.25;
+
+      particles.push({
+        x: ox + Math.cos(a) * 8,
+        y: oy + Math.sin(a) * 8,
+        vx: Math.cos(a) * speed,
+        vy: Math.sin(a) * speed,
+        size: 3 + Math.random() * 7,
+        life: 1,
+        delay,
+        age: -delay,
+        decay: .0038 + Math.random() * .0045,
+        gravity: .075 + Math.random() * .07,
+        drag: .988,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - .5) * .32,
+        wave: Math.random() * Math.PI * 2,
+        waveSpeed: .06 + Math.random() * .09,
+        waveAmp: 2.5 + Math.random() * 6,
+        snakeIndex: si,
+        shape: Math.random() < .16 ? "star" : (Math.random() < .45 ? "circle" : "rect"),
+        color: colors[(i + si) % colors.length]
+      });
+    }
+  });
+
+  // Explosion initiale très dense
+  for (let i = 0; i < 180; i++) burstParticle();
+
+  function drawStar(ctx, x, y, r, rotation) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 === 0 ? r : r * .42;
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      const px = Math.cos(a) * rr;
+      const py = Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let frame = 0;
+
+  function animate() {
+    frame++;
+    ctx.clearRect(0, 0, w, h);
+
+    let alive = false;
+
+    for (const p of particles) {
+      if (p.age !== undefined) {
+        p.age++;
+        if (p.age < 0) {
+          alive = true;
+          continue;
+        }
+      }
+
+      if (p.life <= 0) continue;
+      alive = true;
+
+      // Mouvement ondulant façon serpent
+      const perpX = -p.vy;
+      const perpY = p.vx;
+      const len = Math.hypot(perpX, perpY) || 1;
+      const wave = Math.sin(p.wave + frame * p.waveSpeed) * p.waveAmp;
+
+      p.x += p.vx + (perpX / len) * wave * .045;
+      p.y += p.vy + (perpY / len) * wave * .045;
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.vy += p.gravity;
+      p.rotation += p.rotationSpeed;
+      p.life -= p.decay;
+
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+
+      if (p.shape === "star") {
+        drawStar(ctx, p.x, p.y, p.size, p.rotation);
+      } else if (p.shape === "circle") {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * .55, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * .65);
+        ctx.restore();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+
+    if (alive) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, w, h);
+    }
+  }
+
+  animate();
+
+  // Gros bouquet central
+  confetti({
+    particleCount: 180,
+    spread: 110,
+    startVelocity: 55,
+    origin: {
+      x: ox / w,
+      y: oy / h
+    },
+    scalar: 1.15,
+    ticks: 220
+  });
+
+  // Départs latéraux
+  setTimeout(() => {
+    confetti({
+      particleCount: 90,
+      angle: 215,
+      spread: 65,
+      startVelocity: 50,
+      origin: { x: ox / w, y: oy / h },
+      scalar: 1.05
+    });
+
+    confetti({
+      particleCount: 90,
+      angle: 325,
+      spread: 65,
+      startVelocity: 50,
+      origin: { x: ox / w, y: oy / h },
+      scalar: 1.05
+    });
+  }, 120);
+
+  // Deuxième vague
+  setTimeout(() => {
+    confetti({
+      particleCount: 150,
+      spread: 150,
+      startVelocity: 42,
+      origin: { x: .5, y: .72 },
+      scalar: 1.1,
+      ticks: 250
+    });
+  }, 520);
+
+  // Pluie finale depuis le haut
+  setTimeout(() => {
+    confetti({
+      particleCount: 260,
+      spread: 180,
+      startVelocity: 28,
+      gravity: .7,
+      origin: { x: .5, y: -.05 },
+      scalar: 1.05,
+      ticks: 360
+    });
+  }, 1050);
+}
+
+window.addEventListener("resize", () => {
+  const canvas = document.getElementById("snakeConfettiCanvas");
+  if (canvas) {
+    canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+    canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
+  }
+});
+
+
+envelope.addEventListener(
+  "click",
+  function () {
+
+    // Arrête la sonnerie dès que l'enveloppe est ouverte.
+    ringMusic.pause();
+    ringMusic.currentTime = 0;
+
+    // Lance la musique existante de la page.
+    birthdayMusic.volume = 0.85;    
+    birthdayMusic.play().catch(() => {});
+
+
+    /*
+       Empêche plusieurs clics
+    */
+
+    if (
+      envelope.classList.contains("open")
+    ) {
+
+      return;
+
+    }
+
+
+    /*
+       Ouvre l'enveloppe
+    */
+
+    // Lance le Snake Flow spectaculaire depuis l’enveloppe
+    launchSnakeFlow();
+
+    envelope.classList.add("open");
+
+
+    /*
+       ⭐ FAIT VIBRER LE BOUTON VERT OUI
+    */
+
+    noButton.classList.remove("vibrate");
+
+    /*
+       Force le navigateur à recalculer
+       l'élément avant de relancer
+       l'animation.
+    */
+
+    void noButton.offsetWidth;
+
+    noButton.classList.add("vibrate");
+
+
+    /*
+       Après l'ouverture :
+       affiche la page.
+    */
+
+    setTimeout(
+      function () {
+
+        envelopeScreen.classList.add(
+          "opening"
+        );
+
+        invitationPage.classList.add(
+          "visible"
+        );
+
+      },
+      850
+    );
+
+  }
+);
+
+
+
+/* =========================
+   BOUTON NON
+========================= */
+
+let attempts = 0;
+
+
+function escapeNo() {
+
+  attempts++;
+
+
+  /*
+     À la 5e tentative
+  */
+
+if (attempts >= 5) {
+
+  tooLate.innerHTML = `
+    <div class="too-late">
+      Oh quel dommage LA FOUTIH 😁😊😂, tu es obligé de cliquer sur Non 😈😈😈
+    </div>
+  `;
+
+  // Faire disparaître le bouton Oui
+  noButton.style.display = "none";
+
+  const yesChoiceBlock = document.querySelector(".yes-choice");
+  const noChoiceBlock = document.querySelector(".no-choice");
+
+  if (yesChoiceBlock) {
+    yesChoiceBlock.classList.add("is-hidden", "is-disabled");
+  }
+
+  if (noChoiceBlock) {
+    noChoiceBlock.classList.add("is-highlighted");
+  }
+
+  // Garder le bouton Non visible
+  yesButton.style.display = "inline-block";
+
+  // Relancer proprement l'animation
+  yesButton.classList.remove("vibrate");
+  void yesButton.offsetWidth;
+  //yesButton.classList.add("vibrate");
+
+  return;
+}
+
+
+  /*
+     Le bouton Oui devient
+     plus petit à chaque tentative.
+  */
+
+  const scale =
+    1 - (attempts * .18);
+
+
+  /*
+     Et il s'éloigne.
+  */
+
+  const x =
+    Math.random() * 180 - 90;
+
+  const y =
+    Math.random() * 80 - 40;
+
+
+  noButton.style.transform =
+    `translate(${x}px, ${y}px) scale(${scale})`;
+
+}
+
+
+noButton.addEventListener(
+  "mouseenter",
+  escapeNo
+);
+
+
+noButton.addEventListener(
+  "click",
+  escapeNo
+);
+
+
+
+/* =========================
+   BOUTON OUI
+========================= */
+
+const responsePopup =
+  document.getElementById(
+    "responsePopup"
+  );
+
+const closePopup =
+  document.getElementById(
+    "closePopup"
+  );
+
+
+yesButton.addEventListener(
+  "click",
+  function () {
+
+    responsePopup.style.display =
+      "flex";
+
+    yesButton.style.display =
+      "none";
+
+    noButton.style.display =
+      "none";
+
+    tooLate.innerHTML = "";
+
+  }
+);
+
+
+
+/* =========================
+   FERMER POPUP
+========================= */
+
+closePopup.addEventListener(
+  "click",
+  function () {
+
+    responsePopup.style.display = "none";
+
+    invitationPage.innerHTML = `
+
+      <div class="page">
+
+        <div class="card">
+
+          <h1>
+عيد ميلاد نتاع السّعيد آ فتحي 
+🎂			
+          </h1>
+          <img
+            src="Anniversaire.jpg"
+            alt="Joyeux anniversaire Fethi"
+            class="birthday-image"
+          >
+
+          <div class="final-controls">
+
+
+            <div class="click-hint">
+              Soutenez la fondation BELGROUM qui oeuvre pour le bien-être de la famille BELGROUM 💙
+              <br><br>
+              <button
+                type="button"
+                id="donateLink"
+                class="donate-link"
+                aria-label="PayPal Donate"
+                onclick="event.preventDefault(); document.getElementById('donateOnlyPopup').style.display='flex';"
+              >
+                <span class="paypal-mark">PayPal Donate</span>
+              </button>
+            </div>
+
+            <div
+              id="donateOnlyPopup"
+              style="display:none; position:fixed; inset:0; z-index:99999; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.65); backdrop-filter:blur(4px);"
+            >
+              <div style="width:min(460px,100%); box-sizing:border-box; background:#fff; border-radius:24px; padding:30px 26px; text-align:center; box-shadow:0 25px 80px rgba(0,0,0,.35);">
+                <div style="font-size:48px; margin-bottom:12px;">💸</div>
+				<h2 style="margin:0 0 14px;">Donate فتحي راك منيتك  ؟ 😭</h2>
+                <p style="margin:0 0 24px; line-height:1.6;">Merci pour ta générosité !</p>
+                <button type="button" onclick="document.getElementById('donateOnlyPopup').style.display='none';" style="border:0; border-radius:14px; padding:13px 20px; cursor:pointer; font-weight:700; font-size:15px;">
+                  إيا ها  روح صاحبي ، روح ، انطلق
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }
+);
+
+
+
+
+</script>
+
+
+</body>
+</html>
